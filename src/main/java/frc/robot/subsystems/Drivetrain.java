@@ -9,8 +9,6 @@ import com.spikes2212.dashboard.RootNamespace;
 import com.spikes2212.util.smartmotorcontrollers.SparkWrapper;
 import frc.robot.RobotMap;
 
-import java.util.function.Supplier;
-
 public class Drivetrain extends DashboardedSubsystem {
 
     public static final Namespace namespace = new RootNamespace("tank");

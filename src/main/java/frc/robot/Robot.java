@@ -4,34 +4,23 @@
 
 package frc.robot;
 
-import com.spikes2212.dashboard.RootNamespace;
 import edu.wpi.first.wpilibj.TimedRobot;
-import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import frc.robot.utils.ProgramBase;
-import groups.Group1;
-import groups.Group2;
-import groups.Group3;
-import groups.Group4;
-
-import java.util.function.Supplier;
 
 public class Robot extends TimedRobot {
 
-    private SendableChooser<Supplier<Command>> autoChooser;
-    private final RootNamespace namespace = new RootNamespace("athena");
+    private Command auto;
 
     @Override
     public void robotInit() {
+        auto = compile(new ProgramBase() {
+            @Override
+            public void writeProgram() {
 
-        autoChooser = new SendableChooser<>();
-        autoChooser.addOption("Group 1", () -> compile(new Group1()));
-        autoChooser.addOption("Group 2", () -> compile(new Group2()));
-        autoChooser.addOption("Group 3", () -> compile(new Group3()));
-        autoChooser.addOption("Group 4", () -> compile(new Group4()));
-
-        namespace.putData("chooser", autoChooser);
+            }
+        });
     }
 
     private ProgramBase compile(ProgramBase programBase) {
@@ -41,7 +30,6 @@ public class Robot extends TimedRobot {
 
     @Override
     public void robotPeriodic() {
-        namespace.update();
         CommandScheduler.getInstance().run();
     }
 
@@ -58,7 +46,6 @@ public class Robot extends TimedRobot {
 
     @Override
     public void autonomousInit() {
-        Command auto = autoChooser.getSelected().get();
         if (auto != null) {
             CommandScheduler.getInstance().schedule(auto);
         }
