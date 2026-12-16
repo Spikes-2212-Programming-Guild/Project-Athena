@@ -13,9 +13,6 @@ public class Drivetrain extends DashboardedSubsystem {
 
     public static final Namespace namespace = new RootNamespace("tank");
 
-    public static final double DRIVE_SPEED = 0.1;
-    public static final double TURN_SPEED = 0.1;
-
     private static final double BATTERY_VOLTAGE = 12;
     private static final int CURRENT_LIMIT = 40;
 

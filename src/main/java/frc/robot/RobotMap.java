@@ -4,7 +4,7 @@ public class RobotMap {
 
     public interface CAN {
 
-        int DRIVETRAIN_LEFT_MASTER = 19;
+        int DRIVETRAIN_LEFT_MASTER = 23;
         int DRIVETRAIN_LEFT_SLAVE = 30;
 
         int DRIVETRAIN_RIGHT_MASTER = 11;

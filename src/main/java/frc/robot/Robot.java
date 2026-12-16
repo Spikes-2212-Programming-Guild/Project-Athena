@@ -4,38 +4,43 @@
 
 package frc.robot;
 
+import com.spikes2212.dashboard.Namespace;
+import com.spikes2212.dashboard.RootNamespace;
 import edu.wpi.first.wpilibj.TimedRobot;
-import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
-import frc.robot.utils.ProgramBase;
+import edu.wpi.first.wpilibj2.command.Commands;
+import frc.robot.subsystems.Drivetrain;
+import frc.robot.utils.InstructionParser;
+
+import java.util.Set;
+import java.util.function.Supplier;
 
 public class Robot extends TimedRobot {
 
-    private Command auto;
+    private final Namespace namespace = new RootNamespace("robot");
+    private final Supplier<String> path = namespace.addConstantString("path", "");
 
+    /**
+     * You should copy the path from the website to the network table field "robot/path"
+     * And then run the path using "robot/run path"
+     */
     @Override
     public void robotInit() {
-        auto = compile(new ProgramBase() {
-            @Override
-            public void writeProgram() {
-
+        namespace.putCommand("run path", Commands.defer(() -> {
+            try {
+                return InstructionParser.parse(path.get());
+            } catch (IllegalArgumentException e) {
+                return Commands.print("invalid path: " + e.getMessage());
             }
-        });
-    }
-
-    private ProgramBase compile(ProgramBase programBase) {
-        programBase.writeProgram();
-        return programBase;
+        }, Set.of(Drivetrain.getInstance())));
     }
 
     @Override
     public void robotPeriodic() {
         CommandScheduler.getInstance().run();
+        namespace.update();
     }
 
-    /**
-     * This function is called once each time the robot enters Disabled mode.
-     */
     @Override
     public void disabledInit() {
     }
@@ -46,30 +51,17 @@ public class Robot extends TimedRobot {
 
     @Override
     public void autonomousInit() {
-        if (auto != null) {
-            CommandScheduler.getInstance().schedule(auto);
-        }
     }
 
-    /**
-     * This function is called periodically during autonomous.
-     */
     @Override
     public void autonomousPeriodic() {
     }
 
     @Override
     public void teleopInit() {
-        // This makes sure that the autonomous stops running when
-        // teleop starts running. If you want the autonomous to
-        // continue until interrupted by another command, remove
-        // this line or comment it out.
 
     }
 
-    /**
-     * This function is called periodically during operator control.
-     */
     @Override
     public void teleopPeriodic() {
     }
@@ -80,9 +72,6 @@ public class Robot extends TimedRobot {
         CommandScheduler.getInstance().cancelAll();
     }
 
-    /**
-     * This function is called periodically during test mode.
-     */
     @Override
     public void testPeriodic() {
     }
